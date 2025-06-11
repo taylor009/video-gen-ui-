@@ -1,0 +1,24 @@
+@keyframes gradient-animation {
+    0% {
+        background: rgb(108, 0, 162); /* firstColor */
+    }
+    20% {
+        background: rgb(18, 113, 255); /* secondColor */
+    }
+    40% {
+        background: rgb(221, 74, 255); /* thirdColor */
+    }
+    60% {
+        background: rgb(100, 220, 255); /* fourthColor */
+    }
+    80% {
+        background: rgb(200, 50, 50); /* fifthColor */
+    }
+    100% {
+        background: rgb(180, 180, 50); /* back to firstColor for smooth transition */
+    }
+}
+
+.gradient-animation {
+    animation: gradient-animation 5s ease-in-out infinite;
+}

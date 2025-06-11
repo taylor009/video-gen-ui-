@@ -1,0 +1,41 @@
+FROM node:18-alpine AS deps
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+
+COPY package.json package-lock.json next.config.js ./
+RUN  npm install
+
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+ENV NODE_ENV production
+ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_PUBLIC_BACKEND_HOST https://editora-backend-coforahd2q-uc.a.run.app
+ENV NEXT_PUBLIC_RENDER_STATUS_FUNCTION https://us-central1-editora-prod.cloudfunctions.net/render-status-function
+ENV NEXT_PUBLIC_DOMAIN https://staging-app.editora.ai
+ENV NEXT_PUBLIC_STYTCH_PUBLIC_TOKEN public-token-test-d477ac7e-7612-4c1f-92e7-1cf8813e72bc 
+ENV NEXT_PUBLIC_RADAR_API_KEY prj_live_pk_98d3e5e844ed94fef838f552725c26d8957668a4
+
+RUN npm run build
+
+FROM node:18-alpine AS runner
+WORKDIR /app
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/next.config.js ./next.config.js
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package.json ./package.json
+
+USER nextjs
+
+EXPOSE 3000
+
+ENV PORT 3000
+
+CMD ["npm", "run", "start"]

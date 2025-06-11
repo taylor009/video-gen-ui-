@@ -1,0 +1,17 @@
+version: '1'
+
+services:
+  web:
+    container_name: upload-web
+    env_file:
+      - .env
+    build: .
+    ports:
+      - 3000:3000
+    volumes:
+      - .:/app
+    networks:
+      - dev
+
+networks:
+  dev:

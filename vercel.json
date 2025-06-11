@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_BACKEND_HOST": "http://localhost:8080",
+    "NEXT_PUBLIC_RENDER_STATUS_FUNCTION": "http://localhost:9000",
+    "NEXT_PUBLIC_DOMAIN": "https://editora-app-git-main-editora1.vercel.app",
+    "NEXT_PUBLIC_STYTCH_PUBLIC_TOKEN": "public-token-test-d477ac7e-7612-4c1f-92e7-1cf8813e72bc",
+    "NEXT_PUBLIC_RADAR_API_KEY": "prj_test_pk_f562ed00cf37a89467200525dff979bc2cbfbdb5",
+    "AUTH0_SECRET": "f2fbf3f3969234afaa5fb920c28ade0f71bd07d353d23362b3d972dfc884cff8",
+    "AUTH0_BASE_URL": "https://editora-app-git-main-editora1.vercel.app",
+    "AUTH0_ISSUER_BASE_URL": "https://editora.us.auth0.com",
+    "AUTH0_CLIENT_ID": "LeULfUP2PEp4q9PRV2pkRRlQBrf7lOmN",
+    "AUTH0_CLIENT_SECRET": "VvYFRgya2oig1fa6GGTQSpewecqNz8VflYdPSgLZIZQbpi092suknqS9NhVu_Mr8",
+    "NEXT_PUBLIC_API_BASE_URL": "https://dev-api.editora.ai/"
+  }
+}

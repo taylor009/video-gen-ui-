@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.montserrat {
+  font-family: 'Montserrat', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+:root {
+  --foreground-light: #000000;
+  --background-light: #ffffff;
+  --foreground-dark: #ffffff;
+  --background-dark: #333333;
+  --foreground-color: var(--foreground-light);
+  --background-color: var(--background-light);
+}
+
+body {
+  color: var(--foreground-color);
+  background-color: var(--background-color);
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.dark {
+  --foreground-color: var(--foreground-dark);
+  --background-color: var(--background-dark);
+}
+
+.bg-gradient-animation {
+  background: radial-gradient(circle at 50% 50%, var(--tw-gradient-stops));
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ensuring no top shading */
+body,
+html,
+#__next {
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  background: var(--background-color);
+}
